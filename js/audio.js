@@ -284,6 +284,8 @@ const Audio_ = (() => {
 
   let voiceName = null;
   async function serverAvailable() {
+    // באתר המקוון אין שרת מקומי — לא מנסים לפנות אליו בכלל
+    if (!IS_LOCAL) { serverTts = false; return false; }
     try {
       const r = await fetch('/api/health', { cache: 'no-store' });
       const j = await r.json();
