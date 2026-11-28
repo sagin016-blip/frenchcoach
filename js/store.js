@@ -45,6 +45,54 @@ const Store = (() => {
   let saveTimer = null;
   const subs = new Set();
 
+  /* ---------- העברת נתונים ממזהי שיעור ישנים ----------
+     כששונה מבנה השיעורים, מזהה שיעור 1 השתנה. חומרים שנכתבו
+     לפני השינוי נשמרו תחת המזהה הישן ולכן הפסיקו להופיע.
+     הם לא נמחקו — כאן הם מועברים למזהה החדש. */
+  const ID_MIGRATIONS = {
+    'lesson-2026-11-21': 'lesson-1'
+  };
+
+  function migrate() {
+    let moved = 0;
+    for (const [oldId, newId] of Object.entries(ID_MIGRATIONS)) {
+      if (db.materials && db.materials[oldId] !== undefined) {
+        const incoming = db.materials[oldId];
+        // לא דורסים טקסט שכבר קיים תחת המזהה החדש — מצרפים
+        if (db.materials[newId]) {
+          if (db.materials[newId] !== incoming) {
+            db.materials[newId] = db.materials[newId] + '\n\n' + incoming;
+          }
+        } else {
+          db.materials[newId] = incoming;
+        }
+        delete db.materials[oldId];
+        moved++;
+      }
+      if (db.materialsDir && db.materialsDir[oldId] !== undefined) {
+        if (!db.materialsDir[newId]) db.materialsDir[newId] = db.materialsDir[oldId];
+        delete db.materialsDir[oldId];
+      }
+      db.lessons.forEach(l => { if (l.id === oldId) l.id = newId; });
+    }
+    if (moved) {
+      try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (_) {}
+      console.info('FrenchCoach: הועברו חומרים מ-' + moved + ' שיעורים למזהה החדש');
+    }
+    return moved;
+  }
+
+  /* חומרים ששמורים תחת מזהה שלא מוכר לאף שיעור קיים.
+     לא נמחקים לעולם — מוצגים בהגדרות כדי שאפשר יהיה לשחזר. */
+  function orphanMaterials(knownIds) {
+    const known = new Set(knownIds);
+    const out = [];
+    for (const [id, text] of Object.entries(db.materials || {})) {
+      if (!known.has(id) && text && text.trim()) out.push({ id, text });
+    }
+    return out;
+  }
+
   /* ---------- קריאה וכתיבה ---------- */
   function load() {
     try {
@@ -56,6 +104,7 @@ const Store = (() => {
         db.settings = Object.assign(defaults().settings, parsed.settings || {});
       }
     } catch (_) { db = defaults(); }
+    migrate();
     return db;
   }
   function save() {
@@ -323,6 +372,7 @@ const Store = (() => {
 
   return { load, save, onChange, word, grade, acc, strength, overall,
            materials, setMaterials, materialsDir, setMaterialsDir, nextLessonNum,
+           orphanMaterials,
            dueQueue, dueCount, newCount, earGapWords, refreshEarGap,
            addCustomWords, updateCustom, removeCustom, customList,
            todayCount, liveStreak, dayKey,

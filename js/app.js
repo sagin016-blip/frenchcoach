@@ -1471,6 +1471,40 @@ const App = (() => {
         toggle('autoplay', 'השמעה אוטומטית בתרגילי האזנה', 'המילה מושמעת מיד כשהשאלה מוצגת, בלי לחיצה.'),
         toggle('slowFirst', 'השמעה ראשונה תמיד איטית', 'שימושי בשבועות הראשונים. אחר כך כדאי לכבות, כדי להתרגל לקצב אמיתי.')),
 
+      (() => {
+        const orphans = Store.orphanMaterials(lessonList().map(l => l.id));
+        if (!orphans.length) return null;
+        return h('div', { class: 'card', style: 'margin-bottom:22px;border-color:var(--warn)' },
+          h('div', { class: 'eyebrow', style: 'color:var(--warn)', text: 'שחזור' }),
+          h('h3', {}, 'נמצאו חומרים מ-' + orphans.length + ' שיעורים שאינם קיימים יותר'),
+          h('p', { class: 'tiny muted', style: 'margin:5px 0 13px' },
+            'טקסט שנכתב תחת מזהה שיעור ישן. הוא לא נמחק. בחר לאיזה שיעור להעביר אותו.'),
+          h('div', { class: 'grid' }, orphans.map(o =>
+            h('div', { class: 'card', style: 'background:var(--surface-2)' },
+              h('div', { class: 'tiny muted', text: 'מזהה ישן: ' + o.id }),
+              h('pre', { style: 'white-space:pre-wrap;font-family:var(--he);font-size:14px;margin:8px 0;max-height:170px;overflow:auto',
+                         text: o.text }),
+              h('div', { class: 'row' },
+                lessonList().map(l => h('button', {
+                  class: 'btn', text: '→ ' + (l.title || ('Leçon ' + l.num)),
+                  onclick: () => {
+                    const cur = Store.materials(l.id);
+                    Store.setMaterials(l.id, cur ? cur + '\n\n' + o.text : o.text);
+                    const raw = Store.raw();
+                    delete raw.materials[o.id];
+                    Store.save();
+                    toast('החומרים הועברו אל ' + (l.title || ('Leçon ' + l.num)));
+                    render();
+                  }
+                })),
+                h('button', { class: 'btn danger', text: 'מחק',
+                  onclick: () => {
+                    const raw = Store.raw();
+                    delete raw.materials[o.id];
+                    Store.save(); toast('נמחק'); render();
+                  } }))))));
+      })(),
+
       h('h2', { text: 'Sauvegarde' }),
       h('p', { class: 'lead' },
         'כל ההתקדמות נשמרת בדפדפן הזה ולא נעלמת כשסוגרים את האתר. עם זאת, היא שמורה רק כאן — ',
