@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FrenchCoach — הצרפתית של שגיא</title>
+<meta name="description" content="מערכת אישית ללימוד צרפתית: קריינות אותנטית, תרגול הגייה עם מיקרופון, וחזרה חכמה.">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#15161a" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,600&display=swap">
+<link rel="stylesheet" href="css/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f3a93'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='%23fff' font-family='Georgia,serif'%3EFr%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<div id="root">
+  <!-- מצב פתיחה, עד שהסקריפטים עולים -->
+  <div class="app" style="padding-block:60px">
+    <div class="center">
+      <div class="eyebrow">FrenchCoach</div>
+      <h1>טוען את המערכת…</h1>
+      <p class="lead" style="margin-inline:auto">
+        אם המסך הזה נשאר, כנראה שהדף נפתח בלחיצה על הקובץ ולא דרך השרת.
+        פתח טרמינל והרץ <span class="kbd">python3 ~/Documents/FrenchCoach/server.py</span>,
+        ואז גש ל־<span class="kbd">http://localhost:8800</span>.
+      </p>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <div class="app" style="padding-block:40px">
+    <div class="banner bad">
+      <span class="bi">⚠</span>
+      <div>המערכת דורשת JavaScript. הפעל אותו בהגדרות הדפדפן.</div>
+    </div>
+  </div>
+</noscript>
+
+<script src="data/vocab.js"></script>
+<script src="data/lesson2.js"></script>
+<script src="data/lessons.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pron.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
