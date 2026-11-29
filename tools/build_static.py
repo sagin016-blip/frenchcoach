@@ -58,7 +58,19 @@ def main():
     if os.path.isdir(custom):
         shutil.rmtree(custom)
 
-    ver = audio_version()
+    # חותמת הגרסה משקפת את השינוי האחרון בכל קובצי המקור, לא רק באודיו
+    def latest_source_mtime():
+        stamps = [audio_version()]
+        for d in ('data', 'js', 'css'):
+            dd = os.path.join(ROOT, d)
+            if os.path.isdir(dd):
+                for f in os.listdir(dd):
+                    try: stamps.append(int(os.path.getmtime(os.path.join(dd, f))))
+                    except OSError: pass
+        try: stamps.append(int(os.path.getmtime(os.path.join(ROOT, 'index.html'))))
+        except OSError: pass
+        return max(stamps)
+    ver = latest_source_mtime()
 
     # בגרסה המקוונת אין שרת: מקבעים את חותמת הקאש ומכבים את הניסיון לפנות אליו
     audio_js = os.path.join(DIST, 'js', 'audio.js')
@@ -111,6 +123,21 @@ def main():
                 "/*.html\n  Cache-Control: no-cache\n"
                 "/js/*\n  Cache-Control: no-cache\n"
                 "/css/*\n  Cache-Control: no-cache\n")
+
+
+    # חותמת גרסה לכל קובצי הקוד, כדי שהדפדפן ימשוך גרסה טרייה בכל עדכון
+    import re as _re
+    idx_path = os.path.join(DIST, 'index.html')
+    with open(idx_path, encoding='utf-8') as f:
+        idx = f.read()
+    def _ver(m):
+        src = m.group(1)
+        if src.startswith('http') or '?' in src:
+            return m.group(0)
+        return '<script src="' + src + '?v=' + str(ver) + '">'
+    idx = _re.sub(r'<script src="([^"]+)">', _ver, idx)
+    with open(idx_path, 'w', encoding='utf-8') as f:
+        f.write(idx)
 
     n_audio = sum(len([x for x in files if x.endswith('.mp3')])
                   for _, _, files in os.walk(os.path.join(DIST, 'audio')))
