@@ -77,5 +77,37 @@ Femmes : 22%.
 15. תיקונים ועבודות תחזוקה בבית – Bricoler
 Hommes : 74%.
 Femmes : 8%.`
+  },
+
+  'lesson-2': {
+    dir: 'rtl',
+    text: `השיר: MIKA — J'ai Pas Envie
+\u200eyoutube.com/watch?v=T0mY7bjqsdA
+
+הביטויים מהשיר, לפי הסדר שבו הם מופיעים באוצר המילים:
+
+J't'ai envoyé dessus — זרקתי עליך
+צרפתית מדוברת: "Je t'ai" מתכווץ ל־"J't'ai".
+
+J'ai pas envie d'te faire plaisir — אין לי חשק לשמח אותך
+זו שורת הפזמון שנתנה לשיר את שמו. ה־ne של השלילה נעלמת.
+
+La grande roue — גלגל ענק
+Le tourniquet — קרוסלה מסתובבת
+שתי אטרקציות של לונה פארק, דימוי למערכת היחסים שמסתובבת.
+
+Un amant — מאהב
+Les maris — הבעלים
+Faire le nid — לבנות קן (בית משותף)
+La passion — התשוקה
+L'évasion — הבריחה מהשגרה
+Mienne — שלי (נקבה)
+
+─────────────────────────────
+
+מילות השיר המלאות:
+(הדבק אותן כאן בעצמך — חפש "MIKA J'ai Pas Envie paroles".
+ מה שתכתוב כאן יישמר במכשיר הזה.)
+`
   }
 };
