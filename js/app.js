@@ -114,6 +114,26 @@ const App = (() => {
     return [...built, ...Store.raw().lessons].sort((a, b) => (b.num || 0) - (a.num || 0));
   }
   function lessonById(id) { return lessonList().find(l => l.id === id) || null; }
+  /* חומרי השיעור: מה שנכתב במכשיר גובר; אחרת ברירת המחדל המובְנית,
+     שמגיעה עם הקוד ולכן מופיעה בכל מכשיר. */
+  function builtinMaterials(id) {
+    return (typeof LESSON_MATERIALS !== 'undefined' && LESSON_MATERIALS[id]) || null;
+  }
+  function materialsFor(id) {
+    const stored = Store.materials(id);
+    if (stored) return stored;
+    const b = builtinMaterials(id);
+    return b ? b.text : '';
+  }
+  function materialsDirFor(id) {
+    if (Store.materials(id)) return Store.materialsDir(id);
+    const b = builtinMaterials(id);
+    return b ? b.dir : 'rtl';
+  }
+  function hasMaterials(id) {
+    return !!(Store.materials(id) || builtinMaterials(id));
+  }
+
   function lessonWords(l) {
     return l ? l.wordIds.map(wordById).filter(Boolean) : [];
   }
@@ -357,7 +377,7 @@ const App = (() => {
     const ids = new Set(l.wordIds);
     return {
       vocab: l.wordIds.length,
-      materials: Store.materials(l.id) ? 1 : 0,
+      materials: hasMaterials(l.id) ? 1 : 0,
       listen: l.wordIds.length,
       speak: l.wordIds.length,
       trans: l.wordIds.length,
@@ -507,8 +527,9 @@ const App = (() => {
 
   /* ---------- חומרים נוספים: טקסט חופשי לכל שיעור ---------- */
   function lessonMaterials(l) {
-    const saved = Store.materials(l.id);
-    let dir = Store.materialsDir(l.id);
+    const saved = materialsFor(l.id);
+    let dir = materialsDirFor(l.id);
+    const isDefault = !Store.materials(l.id) && !!builtinMaterials(l.id);
 
     const ta = h('textarea', {
       class: 'paste-area', id: 'materials',
@@ -530,7 +551,8 @@ const App = (() => {
     };
     applyDir();
 
-    const status = h('span', { class: 'tiny muted', text: saved ? 'נשמר' : '' });
+    const status = h('span', { class: 'tiny muted',
+      text: isDefault ? 'מתוך השיעור' : (saved ? 'נשמר' : '') });
     let t = null;
     ta.addEventListener('input', () => {
       status.textContent = 'שומר…';
