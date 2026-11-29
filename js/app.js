@@ -559,7 +559,9 @@ const App = (() => {
       clearTimeout(t);
       t = setTimeout(() => {
         Store.setMaterials(l.id, ta.value);
-        status.textContent = 'נשמר ' +
+        Store.setMaterialsDir(l.id, dir);
+        if (Sync.isReady()) Sync.pushMaterials(l.id, ta.value, dir);
+        status.textContent = (Sync.isReady() ? 'מסונכרן ' : 'נשמר ') +
           new Date().toLocaleTimeString('he-IL', { hour: '2-digit', minute: '2-digit' });
       }, 500);
     });
@@ -572,6 +574,8 @@ const App = (() => {
       onclick: () => {
         dir = d;
         Store.setMaterialsDir(l.id, d);
+        if (Sync.isReady() && Store.materials(l.id))
+          Sync.pushMaterials(l.id, Store.materials(l.id), d);
         applyDir();
         [...bar.querySelectorAll('button')].forEach((b, i) => {
           const isOn = (i === 0 && d === 'rtl') || (i === 1 && d === 'ltr');
@@ -1646,6 +1650,25 @@ const App = (() => {
     Store.load();
     await Audio_.serverAvailable();
     Audio_.warm(ALL_VOCAB.map(w => w.id));
+
+    // סנכרון ענן: עדכון מכל מכשיר נכנס לזיכרון המקומי ומתרענן על המסך
+    Sync.onMaterials(cloud => {
+      let changed = false;
+      for (const [lid, rec] of Object.entries(cloud || {})) {
+        if (!rec || typeof rec.text !== 'string') continue;
+        if (Store.materials(lid) !== rec.text) { Store.setMaterials(lid, rec.text); changed = true; }
+        if (rec.dir) Store.setMaterialsDir(lid, rec.dir);
+      }
+      if (!changed) return;
+      // רענון עדין: אם Documents פתוח ואינו בעריכה פעילה, מציג את הגרסה החדשה
+      const ta = $('#materials');
+      if (ta && document.activeElement !== ta && openLesson && lessonTab === 'materials') {
+        ta.value = materialsFor(openLesson);
+      } else if (!ta) {
+        // המונה/התגית עשויים להשתנות
+      }
+    });
+    Sync.init();
 
     view = (location.hash.slice(1) || 'lessons');
     if (!VIEWS.some(v => v.id === view)) view = 'lessons';
