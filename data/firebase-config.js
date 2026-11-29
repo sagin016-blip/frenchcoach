@@ -1,23 +1,19 @@
 /* ============================================================
    firebase-config.js — הגדרות הסנכרון בענן
    ------------------------------------------------------------
-   כאן נכנסות ההגדרות של פרויקט Firebase שלך, כדי שה-Documents
-   יסתנכרן בין כל המכשירים.
+   ההגדרות של פרויקט Firebase, כדי שה-Documents יסתנכרן בין כל
+   המכשירים. הערכים האלה ציבוריים מעצם הגדרתם — האבטחה היא דרך
+   כללי ה-Database, לא דרך הסתרת הקוד.
 
-   כל עוד הערכים כאן הם "PASTE_HERE" — הסנכרון כבוי, והמערכת
-   עובדת רגיל עם זיכרון מקומי בלבד. ברגע שממלאים אותם, הסנכרון
-   נדלק אוטומטית.
-
-   את הערכים מקבלים ממסוף Firebase (ראה ההוראות שהוספתי).
+   syncKey מפריד את הנתונים שלך. אפשר להשאיר כמו שהוא.
    ============================================================ */
 
 const FIREBASE_CONFIG = {
-  apiKey:       'PASTE_HERE',
-  authDomain:   'PASTE_HERE',
-  databaseURL:  'PASTE_HERE',
-  projectId:    'PASTE_HERE',
-  appId:        'PASTE_HERE',
+  apiKey:       'AIzaSyDuihGq0y770-oDUkthn06uiWRoeDGCm1s',
+  authDomain:   'frenchcoach-5986e.firebaseapp.com',
+  databaseURL:  'https://frenchcoach-5986e-default-rtdb.europe-west1.firebasedatabase.app',
+  projectId:    'frenchcoach-5986e',
+  appId:        '1:740350335010:web:f712d63b35cfb6bdb4927b',
 
-  /* מפתח אישי שמפריד את הנתונים שלך. אפשר להשאיר כמו שהוא. */
   syncKey: 'sagi-frenchcoach'
 };
