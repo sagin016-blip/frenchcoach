@@ -55,7 +55,7 @@ def manifest():
     node = subprocess.run(['node', '-e', f'''
       const fs=require('fs'), vm=require('vm');
       let src='';
-      for (const f of ['data/vocab.js','data/lesson2.js','data/lessons.js'])
+      for (const f of ['data/vocab.js','data/lesson2.js','data/lesson3.js','data/lessons.js'])
         src += fs.readFileSync({json.dumps(ROOT)}+'/'+f,'utf8') + '\\n';
       const d = vm.runInNewContext(src+';({{LESSONS_DATA}})');
       const out=[];

@@ -25,6 +25,14 @@ const LESSONS_DATA = [
     cloze: CLOZE_2,
     dialogue: DIALOGUE_2,
     presentation: null        // לא ניתנה משימת מצגת בשיעור הזה
+  },
+  {
+    meta: LESSON_3,
+    vocab: VOCAB_3,
+    listening: LISTENING_3,
+    cloze: CLOZE_3,
+    dialogue: DIALOGUE_3,
+    presentation: null
   }
 ];
 
